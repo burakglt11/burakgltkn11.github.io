@@ -1,0 +1,257 @@
+/* =========================
+   style.css — FINAL
+   ========================= */
+
+/* --------- Root --------- */
+:root{
+  --accent-1:#4f8cff;
+  --accent-2:#2fd3c6;
+
+  --panel:rgba(15,23,36,0.78);
+  --glass:rgba(15,23,36,0.58);
+
+  --muted:rgba(255,255,255,0.82);
+  --overlay:rgba(0,0,0,0.65);
+
+  --max-width:1100px;
+  --page-padding:20px;
+}
+
+/* --------- Reset --------- */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#0f1724;
+  color:#fff;
+}
+
+/* --------- Background --------- */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:var(--bg-url) center/cover no-repeat;
+  z-index:-10;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:var(--overlay);
+  z-index:-5;
+}
+
+/* --------- Container --------- */
+.container{
+  width:min(var(--max-width),96%);
+  margin:auto;
+  padding:var(--page-padding);
+}
+
+/* --------- Header --------- */
+.header{
+  position:sticky;
+  top:0;
+  z-index:9999;
+  background:rgba(8,12,20,.8);
+  backdrop-filter:blur(10px);
+}
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+/* --------- Nav --------- */
+.nav-links{
+  display:flex;
+  gap:18px;
+}
+.nav-links a{
+  color:#f1f5f9;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+}
+.nav-links a:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* --------- Hero --------- */
+.hero{
+  padding:90px 0 40px;
+  text-align:center;
+}
+.hero h1,.hero .title{
+  font-size:clamp(32px,5vw,52px);
+  font-weight:900;
+  text-shadow:0 10px 40px rgba(0,0,0,.9);
+}
+.hero p,.hero .subtitle{
+  margin-top:14px;
+  color:var(--muted);
+}
+
+/* --------- Content Box --------- */
+.content-box{
+  max-width:980px;
+  margin:30px auto;
+  padding:26px;
+  border-radius:14px;
+  background:var(--panel);
+  backdrop-filter:blur(12px);
+}
+
+/* --------- Grid / Projects --------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:26px;
+}
+.card{
+  background:rgba(15,23,36,0.65);
+  padding:22px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.card p{color:var(--muted)}
+
+/* --------- Social --------- */
+.social-box{
+  display:grid;
+  gap:18px;
+}
+.social-btn{
+  width:100%;
+  padding:18px 20px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(16px);
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:.25s;
+}
+.social-btn:hover{
+  background:rgba(255,255,255,0.12);
+  transform:translateY(-3px);
+}
+.social-link{
+  font-size:14px;
+  color:var(--muted);
+  opacity:0;
+  max-height:0;
+  overflow:hidden;
+  transition:.3s;
+}
+.social-btn.open .social-link{
+  opacity:1;
+  max-height:40px;
+}
+
+/* --------- Form --------- */
+form{
+  display:grid;
+  gap:14px;
+}
+label{font-weight:600}
+input,textarea{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(0,0,0,0.4);
+  color:#fff;
+}
+button[type="submit"]{
+  margin-top:10px;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  cursor:pointer;
+}
+
+/* --------- Footer --------- */
+.footer{
+  text-align:center;
+  padding:20px 0;
+  color:rgba(255,255,255,0.8);
+}
+
+/* --------- Mobile --------- */
+@media(max-width:880px){
+  .nav-links{display:none}
+  .hero{padding:70px 0 30px}
+}
+@media(max-width:600px){
+  .social-btn{
+    font-size:16px;
+    padding:16px;
+  }
+  .social-link{
+    font-size:13px;
+  }
+}
+/* --------- Mobile Menu --------- */
+.mobile-menu{
+  display:none;
+  position:fixed;
+  top:70px;
+  right:16px;
+  width:220px;
+  background:rgba(10,15,25,0.95);
+  backdrop-filter:blur(12px);
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 20px 45px rgba(0,0,0,.6);
+  z-index:99999;
+}
+
+.mobile-menu a{
+  display:block;
+  padding:10px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.mobile-menu a:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+.mobile-menu.open{
+  display:block;
+}
+/* --------- Hamburger --------- */
+.hamburger{
+  display:none;
+  font-size:26px;
+  background:none;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+/* Mobilde göster */
+@media(max-width:880px){
+  .hamburger{
+    display:block;
+  }
+}

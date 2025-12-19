@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>İletişim - Burak</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="--bg-url: url('1.jpg.png')">
+
+<header class="header container">
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">BG</div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="about.html">Hakkımda</a>
+      <a href="projects.html">Projeler</a>
+      <a href="social.html">Sosyal</a>
+      <a href="contact.html">İletişim</a>
+    </nav>
+
+    <!-- 🔥 ID EKLENDİ -->
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="about.html">Hakkımda</a>
+    <a href="projects.html">Projeler</a>
+    <a href="social.html">Sosyal</a>
+    <a href="contact.html">İletişim</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>İletişim</h1>
+    <p>Mesaj atmak istersen formu doldur.</p>
+  </section>
+
+  <section class="content-box">
+    <form class="contact-form">
+
+      <div class="form-group">
+        <label for="ad">Adınız</label>
+        <input type="text" id="ad" name="ad">
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-posta</label>
+        <input type="email" id="email" name="email">
+      </div>
+
+      <div class="form-group">
+        <label for="mesaj">Mesaj</label>
+        <textarea id="mesaj" name="mesaj" rows="6"></textarea>
+      </div>
+
+      <button type="submit">Gönder</button>
+
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  © 2025 Burak
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
